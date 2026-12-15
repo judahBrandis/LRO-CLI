@@ -24,13 +24,13 @@ three properties are to each other, the greater the other alloy's properties wil
 The bonus from each can be found using the equations below:
 
 ```math
-\text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
+\text{Thermal Resistance Bonus} = \frac{\text{MAX BONUS}}{1 + \sqrt{|A - B|}}
 ```
 ```math
-\text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|B - C|}}
+\text{Compressive Strength Bonus} = \frac{\text{MAX BONUS}}{1 + \sqrt{|B - C|}}
 ```
 ```math
-\text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|C - A|}}
+\text{Tensile Strength Bonus} = \frac{\text{MAX BONUS}}{1 + \sqrt{|C - A|}}
 ```
 
 Finally, the smallest of the three bonuses is the bonus of the alloy's density stat. 
