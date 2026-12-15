@@ -24,5 +24,11 @@ three properties are to each other, the greater the other alloy's properties wil
 The bonus from each can be found using the equations below:
 
 ```math
-\text{Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
+\text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
+\text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|B - C|}}
+\text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|C - A|}}
 ```
+
+Finally, the smallest of the three bonuses is the bonus of the alloy's density stat. 
+## Commands
+To get started, when you run this program, just type "help" and press enter. Doing this will display all of the available commands. 
