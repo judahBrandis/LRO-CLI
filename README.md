@@ -23,20 +23,6 @@ three properties are to each other, the greater the other alloy's properties wil
 
 The bonus from each can be found using the equations below:
 
-$$
-\text{Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
-$$
-
-$\frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}$
-
-```math
-\text{Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
-```
-
-$$
-\text{Bonus} = \frac{\text{MaxBonus}}{1 + \sqrt{|A - B|}}
-$$
-
 ```math
 \text{Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
 ```
