@@ -25,7 +25,11 @@ The bonus from each can be found using the equations below:
 
 ```math
 \text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|A - B|}}
+```
+```math
 \text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|B - C|}}
+```
+```math
 \text{Thermal Resistance Bonus} = \frac{\text{MAX\_BONUS}}{1 + \sqrt{|C - A|}}
 ```
 
