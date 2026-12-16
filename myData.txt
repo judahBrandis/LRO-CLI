@@ -1,1 +1,39 @@
-1 2 3 4 5 6 7 8 9
+Sol: 0
+Alloy Quantity: 1
+
+Alloy 1
+Name: Basic Alloy
+Thermal: 50
+Compressive: 50
+Tensile: 50
+Density: 50
+A: 50
+B: 50
+C: 50
+
+Facility Quantity: 3
+
+Facility 1
+Name: Alloy Warehouse 1
+Level: 1
+ID: 1
+Type: 0
+Inventory: 5
+Alloy 1 Name: Basic Alloy
+Alloy 2 Name: Basic Alloy
+Alloy 3 Name: No
+Alloy 4 Name: No
+Alloy 5 Name: No
+
+Facility 2
+Name: Command Center
+Level: 1
+ID: 2
+Type: 1
+
+Facility 3
+Name: Alloy Mine 1
+Level: 1
+ID: 3
+Type: 2
+Alloy: Basic Alloy
