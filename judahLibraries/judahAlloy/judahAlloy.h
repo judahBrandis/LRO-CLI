@@ -1,0 +1,24 @@
+#define MAX_BONUS 20
+
+struct alloy {
+    char *alloyName;
+    int thermal;
+    int compressive;
+    int tensile;
+    int density;
+    int A;
+    int B;
+    int C;
+};
+
+// print alloy stats
+void printAlloy(struct alloy *alloyList, char *alloyName, int listSize);
+
+// find bonus from harmonic factors
+int bonus(int A, int B);
+
+// find the smallest of the bonuses from harmonic factors
+int minBonus(int A, int B, int C);
+
+// display all saved alloys
+void printAlloys(struct alloy *alloyList, int listSize);
