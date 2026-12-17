@@ -1,0 +1,43 @@
+Sol: 0
+Alloy Quantity: 2
+
+Alloy Name: Basic Alloy
+Thermal: 50
+Compressive: 50
+Tensile: 50
+Density: 50
+HF-A: 50
+HF-B: 50
+HF-C: 50
+
+Alloy Name: Basic Alloy 2
+Thermal: 60
+Compressive: 40
+Tensile: 60
+Density: 40
+HF-A: 50
+HF-B: 51
+HF-C: 49
+
+Facility Quantity: 3
+
+Facility Name: Alloy Warehouse 1
+Level: 1
+ID: 1
+Type: 0
+Alloy Name: Basic Alloy
+Alloy Name: Basic Alloy 2
+Alloy Name: N/A
+Alloy Name: Basic Alloy 2
+Alloy Name: N/A
+
+Facility Name: Command Center
+Level: 1
+ID: 2
+Type: 1
+
+Facility Name: Alloy Mine 1
+Level: 1
+ID: 3
+Type: 2
+Alloy: Basic Alloy

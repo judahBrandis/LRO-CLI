@@ -1,7 +1,18 @@
+#ifndef JUDAH_ALLOY_H
+#define JUDAH_ALLOY_H
+
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+
+// maximum harmonic factor bonus
 #define MAX_BONUS 20
+// maximum length of alloy's name
+#define MAX_ALLOY_NAME 60
 
 struct alloy {
-    char *alloyName;
+    char alloyName[MAX_ALLOY_NAME];
     int thermal;
     int compressive;
     int tensile;
@@ -22,3 +33,5 @@ int minBonus(int A, int B, int C);
 
 // display all saved alloys
 void printAlloys(struct alloy *alloyList, int listSize);
+
+#endif

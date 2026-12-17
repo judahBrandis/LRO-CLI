@@ -1,6 +1,4 @@
 #include "judahFacility.h"
-#include "judahAlloy.h"
-#include <stdio.h>
 
 // print all of the facilities that the player has
 void printFacilities(struct facility *facilityList, int facilityNum) {
@@ -17,15 +15,15 @@ void printInventory(struct facility *facilityList, int facilityNum, char *facili
             if ((facilityList+i)->level == 1) {
                 printf("Alloy Name           | THR | COS | TES | DE");
                 struct alloy *alloyInventory = (facilityList+i)->storage;
-                if (strcmp(alloyInventory->alloyName, "EMPTY") == 0)
-                    printf("\nEMPTY                | N/A | N/A | N/A | N/A");
+                if (strcmp(alloyInventory->alloyName, "N/A") == 0)
+                    printf("\nN/A                  | N/A | N/A | N/A | N/A");
                 else {
                     printf("\n%-20s | %-3d | ", alloyInventory->alloyName, alloyInventory->thermal + bonus(alloyInventory->A, alloyInventory->B));
                     printf("%-3d | %-3d | %-3d", alloyInventory->compressive + bonus(alloyInventory->B, alloyInventory->C), alloyInventory->tensile + bonus(alloyInventory->A, alloyInventory->C), alloyInventory->density + minBonus(alloyInventory->A, alloyInventory->B, alloyInventory->C));
                 }
                 for (int j = 1; j < LEVEL_1_STORAGE; j++) {
-                    if (strcmp((alloyInventory+j)->alloyName, "EMPTY") == 0)
-                        printf("\nEMPTY                | N/A | N/A | N/A | N/A");
+                    if (strcmp((alloyInventory+j)->alloyName, "N/A") == 0)
+                        printf("\nN/A                  | N/A | N/A | N/A | N/A");
                     else {
                         printf("\n%-20s | %-3d | ", (alloyInventory+j)->alloyName, (alloyInventory+j)->thermal + bonus((alloyInventory+j)->A, (alloyInventory+j)->B));
                         printf("%-3d | %-3d | %-3d", (alloyInventory+j)->compressive + bonus((alloyInventory+j)->B, (alloyInventory+j)->C), (alloyInventory+j)->tensile + bonus((alloyInventory+j)->A, (alloyInventory+j)->C), (alloyInventory+j)->density + minBonus((alloyInventory+j)->A, (alloyInventory+j)->B, (alloyInventory+j)->C));

@@ -1,8 +1,4 @@
 #include "judahAlloy.h"
-#include <math.h>
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
 
 // print alloy stats
 void printAlloy(struct alloy *alloyList, char *alloyName, int listSize) {
