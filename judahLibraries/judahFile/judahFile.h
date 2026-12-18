@@ -14,7 +14,7 @@ struct saveData {
 };
 
 // function to read file and turn it into an array of integers
-FILE *openFile(char *fileName);
+FILE *openFile(const char *fileName);
 
 // close file
 FILE *closeFile(FILE *fp);
@@ -29,6 +29,9 @@ struct alloy *getAlloys(FILE *fp, int *alloyNumPtr);
 struct facility *getFacilities(FILE *fp, int *facilityNum, struct alloy *alloyList, int alloyAmount);
 
 // read entire save file
-struct saveData readFile(char *fileName);
+struct saveData readFile(const char *fileName);
+
+// create a new save file
+FILE *createFile(const char *fileName);
 
 #endif

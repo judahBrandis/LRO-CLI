@@ -3,14 +3,16 @@
 #include "judahFile.h"
 
 // function to read file and turn it into an array of integers
-FILE *openFile(char *fileName) {
+FILE *openFile(const char *fileName) {
     // open file in read mode
     FILE *fp = fopen(fileName, "r");
 
     // if file doesn't exist then print DEBUG and exit program
     if (fp == NULL) {
-        printf("\n\nERROR: FILE COULD NOT BE FOUND");
-        exit(EXIT_FAILURE);
+        printf("\nSave file could not be found\nCreating new file");
+        fp = createFile(fileName);
+        fp = closeFile(fp);
+        fp = fopen(fileName, "r");
     }
 
     return fp;
@@ -112,7 +114,7 @@ struct facility *getFacilities(FILE *fp, int *facilityNum, struct alloy *alloyLi
 }
 
 // read entire save file
-struct saveData readFile(char *fileName) {
+struct saveData readFile(const char *fileName) {
     struct saveData newData;
     FILE *fp = openFile(fileName);
 
@@ -122,4 +124,50 @@ struct saveData readFile(char *fileName) {
 
     fp = closeFile(fp);
     return newData;
+}
+
+// create a new save file
+FILE *createFile(const char *fileName) {
+    // open the file in write mode
+    FILE *fp = fopen(fileName, "w");
+
+    // add all of the informaiton to the save file
+    fprintf(fp,
+        "Sol: 0\n"
+        "Alloy Quantity: 1\n"
+        "\n"
+        "Alloy Name: Basic Alloy\n"
+        "Thermal: 10\n"
+        "Compressive: 50\n"
+        "Tensile: 20\n"
+        "Density: 30\n"
+        "HF-A: 80\n"
+        "HF-B: 50\n"
+        "HF-C: 20\n"
+        "\n"
+        "Facility Quantity: 3\n"
+        "\n"
+        "Facility Name: Alloy Warehouse 1\n"
+        "Level: 1\n"
+        "ID: 1\n"
+        "Type: 0\n"
+        "Alloy Name: N/A\n"
+        "Alloy Name: N/A\n"
+        "Alloy Name: N/A\n"
+        "Alloy Name: N/A\n"
+        "Alloy Name: N/A\n"
+        "\n"
+        "Facility Name: Command Center\n"
+        "Level: 1\n"
+        "ID: 2\n"
+        "Type: 1\n"
+        "\n"
+        "Facility Name: Alloy Mine 1\n"
+        "Level: 1\n"
+        "ID: 3\n"
+        "Type: 2\n"
+        "Alloy: Basic Alloy"
+    );
+
+    return fp;
 }

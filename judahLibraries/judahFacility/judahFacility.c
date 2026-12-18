@@ -32,3 +32,48 @@ void printInventory(struct facility *facilityList, int facilityNum, char *facili
             }
         }
 }
+
+// find quantity of a given alloy in inventory
+int quantityAlloy(struct saveData myData, struct alloy desiredAlloy) {
+    int warehouseAmount;
+    int alloyAmount = 0;
+    struct facility *warehouseList = alloyWareHouses(myData, &warehouseAmount);
+    // check all of the warehouses
+    for (int i = 0; i < warehouseAmount; i++) {
+        // check all of inventory for each warehouse
+        int warehouseStorage = ((warehouseList+i)->level == 1) ? LEVEL_1_STORAGE : LEVEL_2_STORAGE;
+        struct alloy *warehouseInventory = (warehouseList+i)->storage;
+        for (int j = 0; j < warehouseStorage; j++) {
+            if (strcmp((warehouseInventory+j)->alloyName, desiredAlloy.alloyName) == 0)
+                alloyAmount++;
+        }
+    }
+    free(warehouseList);
+    return alloyAmount;
+}
+
+// remove a given amount of a specific alloy from inventory
+struct saveData removeAlloy(struct saveData myData, struct alloy removedAlloy, int alloyAmount) {
+    int warehouseAmount;
+    int removed = 0;
+    struct facility *warehouseList = alloyWareHouses(myData, &warehouseAmount);
+    // check all warehouses
+    for (int i = 0; i < warehouseAmount; i++) {
+        // check storage for the alloy
+        int warehouseStorage = ((warehouseList+i)->level == 1) ? LEVEL_1_STORAGE : LEVEL_2_STORAGE;
+        struct alloy *warehouseInventory = (warehouseList+i)->storage;
+        for (int j = 0; j < warehouseStorage; j++) {
+            if (strcmp((warehouseInventory+j)->alloyName, removedAlloy.alloyName) == 0) {
+                strcpy((warehouseInventory+j)->alloyName, "N/A");
+                removed++;
+                if (removed >= alloyAmount) {
+                    free(warehouseList);
+                    return myData;
+                }
+            }
+        }
+    }
+    // shouldn't ever happen, but just in case
+    free(warehouseList);
+    return myData;
+}

@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include "judahFacility.h"
 
 // maximum harmonic factor bonus
 #define MAX_BONUS 20
