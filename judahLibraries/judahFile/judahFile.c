@@ -103,11 +103,14 @@ struct facility *getFacilities(FILE *fp, int *facilityNum, struct alloy *alloyLi
             char mineAlloyName[MAX_ALLOY_NAME];
             fscanf(fp, " Alloy: %[^\n]", mineAlloyName);
 
-            for (int j = 0; j < alloyAmount; j++) 
+            for (int j = 0; j < alloyAmount; j++) {
                 if (strcmp(mineAlloyName, (alloyList+j)->alloyName) == 0) {
-                    (facilityList+i)->storage = (alloyList+j);
+                    struct alloy *mineAlloy = malloc(sizeof(struct alloy));
+                    *mineAlloy = alloyList[j];
+                    (facilityList+i)->storage = mineAlloy;
                     break;
                 }
+            }
         }
     }
     return facilityList;

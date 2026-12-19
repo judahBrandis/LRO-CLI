@@ -136,6 +136,32 @@ int main (void) {
                 }
             }
         }
+        else if (strncmp(command, "rename alloy ", 13) == 0) {
+            char *currentName = command + 13;
+            char newAlloyName[MAX_ALLOY_NAME];
+            printf("Enter new alloy name: ");
+            getCommand(newAlloyName, MAX_ALLOY_NAME);
+
+            myData = renameAlloy(myData, currentName, newAlloyName);
+        }
+        else if (strcmp(command, "combine alloys") == 0) {
+            char alloy1[MAX_ALLOY_NAME];
+            int amountAlloy1;
+            char alloy2[MAX_ALLOY_NAME];
+            int amountAlloy2;
+            printf("Enter name of first alloy: ");
+            getCommand(alloy1, MAX_ALLOY_NAME);
+            printf("Enter amount of first alloy: ");
+            scanf("%d", &amountAlloy1);
+            while (getchar() != '\n'); // clear leftover input/newline
+            printf("Enter name of second alloy: ");
+            getCommand(alloy2, MAX_ALLOY_NAME);
+            printf("Enter amount of second alloy: ");
+            scanf("%d", &amountAlloy2);
+            while (getchar() != '\n'); // clear leftover input/newline
+
+            myData = combineAlloys(myData, alloy1, alloy2, amountAlloy1, amountAlloy2);
+        }
         else {
             printf("INVALID COMMAND");
         }

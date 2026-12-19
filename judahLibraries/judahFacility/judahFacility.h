@@ -42,4 +42,7 @@ int quantityAlloy(struct saveData myData, struct alloy desiredAlloy);
 // remove a given amount of a specific alloy from inventory
 struct saveData removeAlloy(struct saveData myData, struct alloy removedAlloy, int alloyAmount);
 
+// insert an alloy into inventory if space is available
+struct saveData placeAlloy(struct saveData myData, struct alloy insertAlloy);
+
 #endif

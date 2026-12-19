@@ -16,6 +16,9 @@ struct saveData endSol(struct saveData myData);
 // get a list of alloy warehouses
 struct facility *alloyWareHouses(struct saveData myData, int *wareHouseNum);
 
+// get a list of alloy mines
+struct facility *alloyMines(struct saveData myData, int *alloyNum);
+
 // insert an alloy into a warehouse's inventory. Return NULL if warehouse was full
 struct alloy *insertAlloy(struct alloy *inventory, int wareHouseLevel, struct alloy *insertedAlloy);
 

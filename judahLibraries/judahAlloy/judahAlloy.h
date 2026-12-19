@@ -38,4 +38,10 @@ void printAlloys(struct alloy *alloyList, int listSize);
 // add a new alloy to the alloy list
 void addAlloy(struct saveData *myData, struct alloy *newAlloy);
 
+// renames an alloy in both alloy list and wherever it appears in inventory
+struct saveData renameAlloy(struct saveData myData, char *oldAlloyName, char *newAlloyName);
+
+// combine two alloys into a new one (if the alloy hasn't already been logged)
+struct saveData combineAlloys(struct saveData myData, char *alloy1, char *alloy2, int amountAlloy1, int amountAlloy2);
+
 #endif

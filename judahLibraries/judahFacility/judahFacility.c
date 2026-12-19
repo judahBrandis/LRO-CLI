@@ -77,3 +77,25 @@ struct saveData removeAlloy(struct saveData myData, struct alloy removedAlloy, i
     free(warehouseList);
     return myData;
 }
+
+// insert an alloy into inventory if space is available
+struct saveData placeAlloy(struct saveData myData, struct alloy insertAlloy) {
+    int warehouseNum;
+    struct facility *warehouseList = alloyWareHouses(myData, &warehouseNum);
+
+    // go warehouse by warehouse
+    for (int i = 0; i < warehouseNum; i++) {
+        int warehouseSize = ((warehouseList+i)->level == 1) ? LEVEL_1_STORAGE : LEVEL_2_STORAGE;
+        struct alloy *inventory = (warehouseList+i)->storage;
+        for (int j = 0; j < warehouseSize; j++) {
+            if (strcmp((inventory+j)->alloyName, "N/A") == 0) {
+                *(inventory+j) = insertAlloy;
+                free(warehouseList);
+                return myData;
+            }
+        }
+    }
+    printf("%s could not be stored as inventory is full", insertAlloy.alloyName);
+    free(warehouseList);
+    return myData;
+}

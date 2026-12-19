@@ -13,12 +13,19 @@ void getCommand(char *buffer, int maxLength) {
 
 // display all commands
 void displayCommands() {
-    printf("exit: Save and stop the application\n");
-    printf("alloy list: Display all saved alloys\n");
-    printf("facility list: Display all facilities\n");
-    printf("print alloy [alloy name]: Display all properties of a specific alloy\n");
-    printf("inventory [facility name]: Display all of the alloys in an alloy warehouse\n");
-    printf("help: Display all available commands");
+    printf("help                        {Display all available commands\n");
+    printf("exit                        {Save and stop the application\n");
+    printf("alloy list                  {Display all saved alloys\n");
+    printf("facility list               {Display all facilities\n");
+    printf("print alloy [alloy name]    {Display all properties of a specific alloy\n");
+    printf("inventory [facility name]   {Display all of the alloys in an alloy warehouse\n");
+    printf("end sol                     {End current sol and go to next. Mines produce alloy\n");
+    printf("blueprint [facility name]   {Leads to prompt where [ally name] is entered.\n");
+    printf("                            [How much of an alloy is required for a facility to be built\n");
+    printf("build [facility name]       {Leads to prompt where [ally name] is entered.\n");
+    printf("                            [Builds a facility if the user has enough alloy\n");
+    printf("rename alloy [alloy name]   {Leads to prompt where [ally name] is entered for new alloy name.\n");
+    printf("                            [Renames an alloy");
     return;
 }
 
@@ -76,6 +83,32 @@ struct facility *alloyWareHouses(struct saveData myData, int *wareHouseNum) {
     for (int i = 0; i < myData.facilityAmount; i++)
         // copy over the warehouse info warehouse by warehouse
         if ((facilityList+i)->facilityType == ALLOY_WAREHOUSE) {
+            strcpy((wareHouseList+w)->facilityName, (facilityList+i)->facilityName);
+            (wareHouseList+w)->level = (facilityList+i)->level;
+            (wareHouseList+w)->id = (facilityList+i)->id;
+            (wareHouseList+w)->facilityType = (facilityList+i)->facilityType;
+            (wareHouseList+w)->storage = (facilityList+i)->storage;
+            w++;
+        }
+    return wareHouseList;
+}
+
+// get a list of alloy mines
+struct facility *alloyMines(struct saveData myData, int *alloyNum) {
+    struct facility *facilityList = myData.facilities;
+    *alloyNum = 0;
+
+    // get number of mines
+    for (int i = 0; i < myData.facilityAmount; i++) 
+        if ((facilityList+i)->facilityType == ALLOY_MINE)
+            (*alloyNum)++;
+
+    // create list of just warehouses
+    struct facility *wareHouseList = malloc(*alloyNum * sizeof(struct facility));
+    int w = 0;
+    for (int i = 0; i < myData.facilityAmount; i++)
+        // copy over the warehouse info warehouse by warehouse
+        if ((facilityList+i)->facilityType == ALLOY_MINE) {
             strcpy((wareHouseList+w)->facilityName, (facilityList+i)->facilityName);
             (wareHouseList+w)->level = (facilityList+i)->level;
             (wareHouseList+w)->id = (facilityList+i)->id;
