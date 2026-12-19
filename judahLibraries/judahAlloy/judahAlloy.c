@@ -49,3 +49,58 @@ void printAlloys(struct alloy *alloyList, int listSize) {
         printf("%-3d | %-3d | %-3d | N/A", (alloyList+i)->compressive + bonus((alloyList+i)->B, (alloyList+i)->C), (alloyList+i)->tensile + bonus((alloyList+i)->A, (alloyList+i)->C), (alloyList+i)->density + minBonus((alloyList+i)->A, (alloyList+i)->B, (alloyList+i)->C));
     }
 }
+
+// add a new alloy to the alloy list
+void addAlloy(struct saveData *insertData, struct alloy *newAlloy) {
+    // copy over values from pointer to a nonpointer representation
+    struct saveData myData;
+    myData.sol = insertData->sol;
+    myData.alloyAmount = insertData->alloyAmount;
+    myData.alloys = insertData->alloys;
+    myData.facilityAmount = insertData->facilityAmount;
+    myData.facilities = insertData->facilities;
+    
+    // create temporary alloy list to store all of the alloys
+    struct alloy *alloyList = myData.alloys;
+    struct alloy *tempAlloyList = malloc(myData.alloyAmount * sizeof(struct alloy));
+    for (int i = 0; i < myData.alloyAmount; i++) {
+        strcpy((tempAlloyList+i)->alloyName, (alloyList+i)->alloyName);
+        (tempAlloyList+i)->thermal = (alloyList+i)->thermal;
+        (tempAlloyList+i)->compressive = (alloyList+i)->compressive;
+        (tempAlloyList+i)->tensile = (alloyList+i)->tensile;
+        (tempAlloyList+i)->density = (alloyList+i)->density;
+        (tempAlloyList+i)->A = (alloyList+i)->A;
+        (tempAlloyList+i)->B = (alloyList+i)->B;
+        (tempAlloyList+i)->C = (alloyList+i)->C;
+    }
+
+    // allocate more memory for alloy list and copy alloy data back
+    free(alloyList);
+    alloyList = malloc((1 + myData.alloyAmount) * sizeof(struct alloy));
+    for (int i = 0; i < myData.alloyAmount; i++) {
+        strcpy((alloyList+i)->alloyName, (tempAlloyList+i)->alloyName);
+        (alloyList+i)->thermal = (tempAlloyList+i)->thermal;
+        (alloyList+i)->compressive = (tempAlloyList+i)->compressive;
+        (alloyList+i)->tensile = (tempAlloyList+i)->tensile;
+        (alloyList+i)->density = (tempAlloyList+i)->density;
+        (alloyList+i)->A = (tempAlloyList+i)->A;
+        (alloyList+i)->B = (tempAlloyList+i)->B;
+        (alloyList+i)->C = (tempAlloyList+i)->C;
+    }
+    free(tempAlloyList);
+
+    // place new alloy info into alloy list
+    strcpy((alloyList+myData.alloyAmount)->alloyName, newAlloy->alloyName);
+    (alloyList+myData.alloyAmount)->thermal = newAlloy->thermal;
+    (alloyList+myData.alloyAmount)->compressive = newAlloy->compressive;
+    (alloyList+myData.alloyAmount)->tensile = newAlloy->tensile;
+    (alloyList+myData.alloyAmount)->density = newAlloy->density;
+    (alloyList+myData.alloyAmount)->A = newAlloy->A;
+    (alloyList+myData.alloyAmount)->B = newAlloy->B;
+    (alloyList+myData.alloyAmount)->C = newAlloy->C;
+
+    // return the pointer so that pass by pointer
+    insertData->alloys = alloyList;
+    insertData->alloyAmount++;
+    return;
+}

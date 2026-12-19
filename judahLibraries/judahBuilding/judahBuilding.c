@@ -25,7 +25,7 @@ struct saveData build(struct saveData myData, struct build newFacility, struct a
     if (quantityAlloy(myData, usedAlloy) >= requiredAlloy) 
         myData = removeAlloy(myData, usedAlloy, requiredAlloy);
     else {
-        printf("\nInsufficient alloy for this building");
+        printf("Insufficient alloy for this building");
         return myData;
     }
 
@@ -55,14 +55,14 @@ struct saveData build(struct saveData myData, struct build newFacility, struct a
 
     // insert new facility at end of facility list
     myData.facilityAmount++;
-    currentFacilityList = addFacility(currentFacilityList, newFacility, myData.facilityAmount);
+    currentFacilityList = addFacility(currentFacilityList, newFacility, myData.facilityAmount, &myData);
     
     myData.facilities = currentFacilityList;
     return myData;
 }
 
 // Propogate new facility
-struct facility *addFacility(struct facility *facilityList, struct build newFacility, int facilityAmount) {
+struct facility *addFacility(struct facility *facilityList, struct build newFacility, int facilityAmount, struct saveData *myData) {
     (facilityList+facilityAmount-1)->level = 1;
     (facilityList+facilityAmount-1)->id = facilityAmount;
 
@@ -104,6 +104,7 @@ struct facility *addFacility(struct facility *facilityList, struct build newFaci
         mineAlloy->B = generateStat(1, 100);
         mineAlloy->C = generateStat(1, 100);
         (facilityList+facilityAmount-1)->storage = mineAlloy;
+        addAlloy(myData, mineAlloy);
     }
     return facilityList;
 }

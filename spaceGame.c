@@ -132,7 +132,7 @@ int main (void) {
                     }
                 }
                 if (!found) {
-                    printf("\n%s not found", alloyName);
+                    printf("%s not found", alloyName);
                 }
             }
         }

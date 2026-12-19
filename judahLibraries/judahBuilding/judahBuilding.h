@@ -25,7 +25,7 @@ int calculateCost(struct alloy desiredAlloy, struct build target);
 struct saveData build(struct saveData myData, struct build newFacility, struct alloy usedAlloy);
 
 // Propogate new facility
-struct facility *addFacility(struct facility *facilityList, struct build newFacility, int facilityAmount);
+struct facility *addFacility(struct facility *facilityList, struct build newFacility, int facilityAmount, struct saveData *myData);
 
 // generate a new stat 
 int generateStat(int minimum, int maximum);

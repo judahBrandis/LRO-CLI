@@ -35,4 +35,7 @@ int minBonus(int A, int B, int C);
 // display all saved alloys
 void printAlloys(struct alloy *alloyList, int listSize);
 
+// add a new alloy to the alloy list
+void addAlloy(struct saveData *myData, struct alloy *newAlloy);
+
 #endif
