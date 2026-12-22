@@ -1,4 +1,4 @@
-# Space Game
+# LRO-CLI
 Terminal-based lunar spaceport management game in C. Mine, combine, and engineer custom alloys and fuels to optimize builds and expand your colony.
 
 ## Big Picture
