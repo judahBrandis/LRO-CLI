@@ -40,13 +40,13 @@ int minBonus(int A, int B, int C) {
 }
 
 // display all saved alloys
-void printAlloys(struct alloy *alloyList, int listSize) {
-    printf("Alloy Name           | THR | COS | TES | DE  | Quantity (Coming soon)");
+void printAlloys(struct alloy *alloyList, int listSize, struct saveData myData) {
+    printf("Alloy Name           | THR | COS | TES | DE  | Quantity");
     printf("\n%-20s | %-3d | ", alloyList->alloyName, alloyList->thermal + bonus(alloyList->A, alloyList->B));
-    printf("%-3d | %-3d | %-3d | N/A", alloyList->compressive + bonus(alloyList->B, alloyList->C), alloyList->tensile + bonus(alloyList->A, alloyList->C), alloyList->density + minBonus(alloyList->A, alloyList->B, alloyList->C));
+    printf("%-3d | %-3d | %-3d | %-d", alloyList->compressive + bonus(alloyList->B, alloyList->C), alloyList->tensile + bonus(alloyList->A, alloyList->C), alloyList->density + minBonus(alloyList->A, alloyList->B, alloyList->C), quantityAlloy(myData, *alloyList));
     for (int i = 1; i < listSize; i++) {
         printf("\n%-20s | %-3d | ", (alloyList+i)->alloyName, (alloyList+i)->thermal + bonus((alloyList+i)->A, (alloyList+i)->B));
-        printf("%-3d | %-3d | %-3d | N/A", (alloyList+i)->compressive + bonus((alloyList+i)->B, (alloyList+i)->C), (alloyList+i)->tensile + bonus((alloyList+i)->A, (alloyList+i)->C), (alloyList+i)->density + minBonus((alloyList+i)->A, (alloyList+i)->B, (alloyList+i)->C));
+        printf("%-3d | %-3d | %-3d | %-d", (alloyList+i)->compressive + bonus((alloyList+i)->B, (alloyList+i)->C), (alloyList+i)->tensile + bonus((alloyList+i)->A, (alloyList+i)->C), (alloyList+i)->density + minBonus((alloyList+i)->A, (alloyList+i)->B, (alloyList+i)->C), quantityAlloy(myData, *(alloyList+i)));
     }
 }
 

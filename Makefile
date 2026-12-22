@@ -7,7 +7,7 @@ CFLAGS = -Wall -Wextra -g \
 	-IjudahLibraries/judahFile \
 	-IjudahLibraries/judahMisc
 
-SRCS = spaceGame.c \
+SRCS = LRO-CLI.c \
 	judahLibraries/buildingTargets/buildingTargets.c \
 	judahLibraries/judahAlloy/judahAlloy.c \
 	judahLibraries/judahBuilding/judahBuilding.c \
@@ -15,7 +15,7 @@ SRCS = spaceGame.c \
 	judahLibraries/judahFile/judahFile.c \
 	judahLibraries/judahMisc/judahMisc.c
 
-TARGET = spaceGame
+TARGET = LRO-CLI
 
 all: $(TARGET)
 
