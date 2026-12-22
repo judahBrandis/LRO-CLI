@@ -1,5 +1,5 @@
 # Space Game
-This is a fun side project that I began working on out of boredom over winter break. It's entirely played in the terminal.
+Terminal-based lunar spaceport management game in C. Mine, combine, and engineer custom alloys and fuels to optimize builds and expand your colony.
 
 ## Big Picture
 In this game, the player takes the role of leading a space port on some distant moon from a small space colony to a large space hub. 
